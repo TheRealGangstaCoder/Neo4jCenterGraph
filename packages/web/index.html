@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Impact Graph</title>
+    <style>
+      :root {
+        --surface-1: #1a1a19;
+        --text-primary: #ffffff;
+        --text-secondary: #c3c2b7;
+        --border: rgba(255, 255, 255, 0.1);
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--surface-1);
+        color: var(--text-primary);
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        overflow: hidden;
+      }
+      #app {
+        position: fixed;
+        inset: 0;
+      }
+      #legend {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        padding: 10px 14px;
+        background: rgba(26, 26, 25, 0.85);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 12px;
+        color: var(--text-secondary);
+        pointer-events: none;
+      }
+      #legend .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      #legend .swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+      }
+      #legend .title {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+      #controls {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 12px;
+        background: rgba(26, 26, 25, 0.85);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+      #controls select {
+        background: #2c2c2a;
+        color: var(--text-primary);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 2px 4px;
+      }
+      #source-label {
+        opacity: 0.7;
+      }
+      /* Inside a VSCode webview, editor theme variables drive the chrome (§8.1) */
+      body.vscode-host {
+        background: var(--vscode-editor-background, var(--surface-1));
+        color: var(--vscode-editor-foreground, var(--text-primary));
+      }
+      body.vscode-host #legend,
+      body.vscode-host #controls,
+      body.vscode-host #hint {
+        background: var(--vscode-editorWidget-background, rgba(26, 26, 25, 0.85));
+        border-color: var(--vscode-editorWidget-border, var(--border));
+        color: var(--vscode-editorWidget-foreground, var(--text-secondary));
+      }
+      #hint {
+        position: fixed;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 8px 16px;
+        background: rgba(26, 26, 25, 0.85);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 12px;
+        color: var(--text-secondary);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="legend"><span class="title">Repos</span></div>
+    <div id="controls">
+      <label>↑ depth <select id="k-up"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+      <label>↓ depth <select id="k-down"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+      <span id="source-label"></span>
+    </div>
+    <div id="hint">Click a function to focus — callers left, callees right</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

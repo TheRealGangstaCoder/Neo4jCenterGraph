@@ -1,0 +1,13 @@
+{
+  "name": "graph-visualisation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @impact/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

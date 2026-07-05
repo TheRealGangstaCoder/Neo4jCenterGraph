@@ -1,0 +1,35 @@
+{
+  "name": "impact-graph",
+  "displayName": "Impact Graph",
+  "description": "Focus-mode code impact graph — callers left, callees right, across repos",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "ash",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./dist/extension.cjs",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "impactGraph.show",
+        "title": "Impact Graph: Open"
+      },
+      {
+        "command": "impactGraph.showImpactOfCurrentFunction",
+        "title": "Impact Graph: Show Impact of Current Function"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "pnpm --filter @impact/web build && node build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.0",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}

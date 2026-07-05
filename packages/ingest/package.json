@@ -1,0 +1,21 @@
+{
+  "name": "@impact/ingest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "ingest": "tsx src/cli.ts ingest",
+    "diff": "tsx src/cli.ts diff"
+  },
+  "dependencies": {
+    "neo4j-driver": "^6.0.1",
+    "tree-sitter-wasms": "^0.1.12",
+    "web-tree-sitter": "^0.25.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "@types/node": "^26.0.0"
+  }
+}

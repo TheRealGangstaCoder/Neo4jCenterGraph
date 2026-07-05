@@ -1,0 +1,22 @@
+{
+  "name": "@impact/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "elkjs": "^0.11.1",
+    "graphology": "^0.26.0",
+    "graphology-metrics": "^2.4.0",
+    "graphology-types": "^0.24.8",
+    "neo4j-driver": "^6.2.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.22.5",
+    "typescript": "^5.7.0"
+  }
+}
